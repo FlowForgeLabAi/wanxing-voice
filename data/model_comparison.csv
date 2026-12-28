@@ -1,0 +1,15 @@
+﻿model,file,duration_s,sample_rate,f0_median_hz,spectral_flatness,rms_dbfs,verdict
+IndexTTS-2.5,wanxing_lines_wav/S1_r1_00001.wav,4.95,22050,224,0.1259,-27.2,听感像AI；否决
+IndexTTS-2.5,wanxing_lines_wav/S1_r2_00001.wav,5.03,22050,223,0.1171,-26.1,听感像AI；否决
+IndexTTS-2.5,wanxing_lines_wav/S1_r3_00001.wav,4.91,22050,222,0.1346,-26.0,听感像AI；否决
+LongCat-AudioDiT-1B,longcat_wav/S1_r1_00001.wav,5.63,24000,227,0.042,-15.3,有杂音、一般；否决
+LongCat-AudioDiT-1B,longcat_wav/S1_r1_00002.wav,5.63,24000,226,0.0524,-15.6,有杂音、一般；否决
+LongCat-AudioDiT-1B,longcat_wav/S1_r2_00001.wav,5.63,24000,223,0.0554,-15.2,有杂音、一般；否决
+LongCat-AudioDiT-1B,longcat_wav/S1_r3_00001.wav,5.63,24000,223,0.0595,-15.3,有杂音、一般；否决
+Qwen3-TTS-1.7B,qwen_tts_wav/S1_r1_00001.wav,4.48,24000,226,0.0115,-26.5,像机器人；否决
+Qwen3-TTS-1.7B,qwen_tts_wav/S1_r2_00001.wav,4.59,24000,224,0.0112,-27.8,像机器人；否决
+Qwen3-TTS-1.7B,qwen_tts_wav/S1_r3_00001.wav,4.67,24000,217,0.0132,-27.8,像机器人；否决
+VoxCPM2 self-clone,voxcpm_clone_wav/S1_voxcpm2_clone.wav,6.4,48000,265,0.012,-29.3,可听，情感饱满；留作备胎
+IndexTTS-2.0,indextts2_wav/S1_r1_00001.wav,5.14,22050,223,0.1391,-28.2,顶级，尾音带点勾人的魅力；定版
+IndexTTS-2.0,indextts2_wav/S1_r2_00001.wav,5.36,22050,220,0.1329,-29.1,顶级，尾音带点勾人的魅力；定版
+IndexTTS-2.0,indextts2_wav/S1_r3_00001.wav,5.36,22050,211,0.145,-28.7,顶级，尾音带点勾人的魅力；定版

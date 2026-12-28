@@ -1,0 +1,209 @@
+{
+ "id": "wanxing-voice-full-pipeline-v2",
+ "revision": 0,
+ "last_node_id": 4,
+ "last_link_id": 2,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "VoxCPM_TTS",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    420,
+    640
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "voice_config",
+     "shape": 7,
+     "type": "VOICE_CLONING_CONFIG",
+     "link": null
+    },
+    {
+     "name": "advanced_params",
+     "shape": 7,
+     "type": "ADVANCED_PARAMS",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Generated Audio",
+     "type": "AUDIO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VoxCPM_TTS"
+   },
+   "widgets_values": [
+    "VoxCPM2",
+    "VoxCPM2",
+    "None",
+    "你回来啦。我刚刚把今天的事情都整理好了，你先坐一会儿，我慢慢跟你说。要是累了就先休息，不用急着回我，我在这里等你就好。",
+    "成年年轻女性，年龄 18～20 岁，声音轻而软，音量偏小但咬字清楚，不是耳语也不是气声主导。音色清亮干净、偏甜但不腻。音调中等偏高但不尖，带一点点鼻音和轻微气息感，语速偏慢，句中常有短暂停顿。语气胆小、温顺、黏人，尾音轻轻往下收。不要沙哑，不要粗声，不要甜腻夹子音，不要播音腔。",
+    2.0,
+    10,
+    false,
+    0,
+    "randomize",
+    true,
+    "cuda",
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "IndexTTS2EmotionVectorNode",
+   "pos": [
+    480,
+    0
+   ],
+   "size": [
+    420,
+    620
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference_audio",
+     "type": "AUDIO",
+     "link": 1
+    },
+    {
+     "name": "cache_control",
+     "type": "DICT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "subtitle",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "IndexTTS2EmotionVectorNode"
+   },
+   "widgets_values": [
+    "哥哥，今天外面好冷呀……你出门记得把外套穿好，好不好？",
+    "Auto",
+    "on",
+    0.8,
+    0.8,
+    30,
+    3,
+    10.0,
+    0.0,
+    1500,
+    120,
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SaveAudioAdvanced",
+   "pos": [
+    960,
+    0
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 2
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveAudioAdvanced"
+   },
+   "widgets_values": [
+    "wanxing/out",
+    "flac"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -520
+   ],
+   "size": [
+    1200,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# 挽行声音 · 全流程（VoxCPM2 → IndexTTS 2.0 → 情感向量）\n\n一条工作流跑完：VoxCPM2 出种子（seed 已隐去，随机）→ IndexTTS 2.0 克隆 + 8 维情感向量 → 保存。\n\n- VoxCPM2 的 seed 已隐去（随机），voice_design 是定版描述——跑出来是同风格的另一个声音，不是 A31。\n- IndexTTS 2.0 节点（IndexTTS2EmotionVectorNode）的 reference_audio 直接接 VoxCPM2 的输出；text 填这次要说的话。\n- 情感向量（Happy / Angry / Sad / Fear / Hate / Low / Surprise / Neutral）定版：\n  日常 Neutral 0.8；奶凶 Fear 0.8 + Angry 0.5；开心 Happy 0.8；说事/安慰/数字英文 Neutral 0.8。\n- 8 GB 显存：VoxCPM2 开了 Force Offload，跑完会让位给 IndexTTS。\n- 日常只生成台词、不想每次重跑 VoxCPM2：用同目录的「挽行声音-台词生成.json」（LoadAudio 直接读 A31 参考）。\n- 技术筛选是单独脚本：tools/screen_seeds.py（读 wav 文件夹，输出 screen_result.csv）。\n- 输出在 ComfyUI/output/wanxing/，flac 无损。\n\n六句验收文本（替换 IndexTTS 的 text）：\n1. 哥哥，今天外面好冷呀……你出门记得把外套穿好，好不好？\n2. 哥哥，我查过了，这个结论只有一条二手来源，不能当证据。官方页面上没有写截止日期，先别拿它吓自己。\n3. 没事的哥哥，还没来不等于不会来。你先去玩，我在这里盯着，有消息我马上喊你。\n4. 你、你别突然吓我！我才不怕呢……你再过来，我可要生气了。\n5. 真的吗？那太好了。我就知道你可以的，今天要多吃一点好吃的庆祝。\n6. MiniMax 那边是六十四天，GitHub 仓库三十七个星，显存峰值八个 G，生成用了十四点三分钟。\n"
+   ],
+   "title": "说明"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "AUDIO"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "AUDIO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

@@ -1,0 +1,185 @@
+{
+ "id": "wanxing-voice-line-v2",
+ "revision": 0,
+ "last_node_id": 4,
+ "last_link_id": 2,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadAudio",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    320,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "",
+    ""
+   ]
+  },
+  {
+   "id": 2,
+   "type": "IndexTTS2EmotionVectorNode",
+   "pos": [
+    380,
+    0
+   ],
+   "size": [
+    420,
+    620
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "reference_audio",
+     "type": "AUDIO",
+     "link": 1
+    },
+    {
+     "name": "cache_control",
+     "type": "DICT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "links": null
+    },
+    {
+     "name": "subtitle",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "IndexTTS2EmotionVectorNode"
+   },
+   "widgets_values": [
+    "哥哥，今天外面好冷呀……你出门记得把外套穿好，好不好？",
+    "Auto",
+    "on",
+    0.8,
+    0.8,
+    30,
+    3,
+    10.0,
+    0.0,
+    1500,
+    120,
+    0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SaveAudioAdvanced",
+   "pos": [
+    840,
+    0
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 2
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveAudioAdvanced"
+   },
+   "widgets_values": [
+    "wanxing/out",
+    "flac"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -460
+   ],
+   "size": [
+    1200,
+    420
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# 挽行声音 · 台词生成（A31 参考 + IndexTTS 2.0 + 情感向量）\n\n日常生成用这个：LoadAudio 读 `wanxing_ref_A31.wav`（A31 裁掉首尾静音、保持原音量）→ IndexTTS 2.0（IndexTTS2EmotionVectorNode）→ 保存。\n\n- 参考音：`ComfyUI/input/wanxing_ref_A31.wav`；不要归一化（做完实测归一化会更\"实\"、AI 味重）。\n- 情感向量定版：日常 Neutral 0.8；奶凶 Fear 0.8 + Angry 0.5；开心 Happy 0.8；其余 Neutral 0.8。\n- 不要拉满（1.0 会太虚）、不要 0.6（变化太小）。\n- 输出：ComfyUI/output/wanxing/，flac 22.05 kHz。\n"
+   ],
+   "title": "说明"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "AUDIO"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "AUDIO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
